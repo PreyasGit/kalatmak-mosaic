@@ -2,20 +2,659 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
+@font-face {
+  font-family: "Gujarati";
+  src: local("Nirmala UI");
+  unicode-range: U+0A80-0AFF;
 }
 
-@media (prefers-color-scheme: dark) {
+.font-gujarati {
+  font-family: "Gujarati", system-ui, sans-serif;
+}
+
+@layer base {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: 0 0% 100%;
+    --foreground: 240 10% 3.9%;
+    --card: 0 0% 100%;
+    --card-foreground: 240 10% 3.9%;
+    --popover: 0 0% 100%;
+    --popover-foreground: 240 10% 3.9%;
+    --primary: 240 5.9% 10%;
+    --primary-foreground: 0 0% 98%;
+    --secondary: 240 4.8% 95.9%;
+    --secondary-foreground: 240 5.9% 10%;
+    --muted: 240 4.8% 95.9%;
+    --muted-foreground: 240 3.8% 46.1%;
+    --accent: 240 4.8% 95.9%;
+    --accent-foreground: 240 5.9% 10%;
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 5.9% 90%;
+    --input: 240 5.9% 90%;
+    --ring: 240 10% 3.9%;
+    --chart-1: 12 76% 61%;
+    --chart-2: 173 58% 39%;
+    --chart-3: 197 37% 24%;
+    --chart-4: 43 74% 66%;
+    --chart-5: 27 87% 67%;
+    --radius: 0.5rem;
+  }
+  .dark {
+    --background: 240 10% 3.9%;
+    --foreground: 0 0% 98%;
+    --card: 240 10% 3.9%;
+    --card-foreground: 0 0% 98%;
+    --popover: 240 10% 3.9%;
+    --popover-foreground: 0 0% 98%;
+    --primary: 0 0% 98%;
+    --primary-foreground: 240 5.9% 10%;
+    --secondary: 240 3.7% 15.9%;
+    --secondary-foreground: 0 0% 98%;
+    --muted: 240 3.7% 15.9%;
+    --muted-foreground: 240 5% 64.9%;
+    --accent: 240 3.7% 15.9%;
+    --accent-foreground: 0 0% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 0 0% 98%;
+    --border: 240 3.7% 15.9%;
+    --input: 240 3.7% 15.9%;
+    --ring: 240 4.9% 83.9%;
+    --chart-1: 220 70% 50%;
+    --chart-2: 160 60% 45%;
+    --chart-3: 30 80% 55%;
+    --chart-4: 280 65% 60%;
+    --chart-5: 340 75% 55%;
   }
 }
 
-body {
-  color: var(--foreground);
-  background: var(--background);
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+/* Camera travel translates the complete room; frames remain fixed to its wall. */
+html { overflow-x: clip; }
+.gallery-site { --ink: #393a32; --wall: #f5f0e8; --olive: #687055; color: var(--ink); background: transparent; font-family: Arial, Helvetica, sans-serif; }
+.gallery-site button, .gallery-site a, .gallery-site summary { -webkit-tap-highlight-color: transparent; }
+.gallery-site :is(a, button, summary):focus-visible { outline: 2px solid var(--olive); outline-offset: 6px; }
+.gallery-room { position: relative; min-height: 100svh; }
+.wall-light { pointer-events: none; position: absolute; inset: 0; background: radial-gradient(ellipse at 60% 35%, #fffdf9c9 0%, transparent 62%); }
+.wall-track { position: relative; display: flex; flex-direction: column; align-items: center; gap: 72px; padding: 30px 24px 90px; }
+.artwork { --art-width: clamp(230px, 26vw, 360px); position: relative; width: var(--art-width); flex: 0 0 var(--art-width);  }
+.artwork-frame {
+  --frame-light: #79634e;
+  --frame-mid: #4a3c30;
+  --frame-dark: #30271f;
+  position: relative;
+  padding: 7px;
+  background-image: repeating-linear-gradient(92deg, #ffffff05 0 1px, transparent 1px 4px, #00000009 4px 5px, transparent 5px 9px), linear-gradient(135deg, var(--frame-light), var(--frame-mid) 42%, var(--frame-dark) 80%);
+  box-shadow: 0 1px 1px #211d1859, 1px 2px 3px #211d184d, 4px 6px 8px #30291f29, 9px 13px 18px #39312614;
+}
+.artwork-frame::before {
+  content: "";
+  position: absolute;
+  inset: 1px;
+  border: 1px solid;
+  border-color: #fff7df47 #17130f4d #17130f70 #fff7df26;
+  pointer-events: none;
+}
+.artwork-frame::after {
+  content: "";
+  position: absolute;
+  inset: 5px;
+  border: 1px solid;
+  border-color: #18130f80 #fff8e529 #fff8e547 #18130f59;
+  box-shadow: 0 0 0 1px #17130f26;
+  pointer-events: none;
+}
+.artwork-mat { padding: clamp(16px, 2.2vw, 30px); background: linear-gradient(135deg, #f6f3e9, #fdfbf5 60%, #f7f4ec); box-shadow: inset 0 0 0 1px #54483324, inset 2px 3px 5px #47352214; }
+.artwork-image { display: block; width: 100%; height: auto; max-height: 49svh; object-fit: contain; }
+.artwork-2 .artwork-frame { --frame-light: #4a4b44; --frame-mid: #292c27; --frame-dark: #171b18; }
+.artwork-3 .artwork-frame { --frame-light: #c5baa7; --frame-mid: #a49682; --frame-dark: #83735d; }
+.artwork-4 .artwork-frame { --frame-light: #d7cbb7; --frame-mid: #b8aa94; --frame-dark: #988773; }
+.artwork figcaption { display: flex; gap: 10px; align-items: flex-start; width: 100%; margin-top: 24px; }
+.caption-mark { height: 26px; width: 2px; background: #838b6f; margin-top: 3px; }
+.artwork h2 { font-family: Georgia, serif; font-size: 17px; letter-spacing: -.02em; }
+.artwork figcaption p { font-size: 11px; color: #878579; margin-top: 5px; letter-spacing: .025em; }
+.artwork-index { margin-left: auto; font-size: 11px; color: #969486; padding-top: 3px; }
+.gallery-journey[data-enhanced] .gallery-room { height: 100svh; position: sticky; top: 0; overflow: hidden; }
+.gallery-journey[data-enhanced] .wall-track { position: absolute; top: 23%; left: 0; flex-direction: row; align-items: flex-start; gap: calc(100vw - clamp(230px, 26vw, 360px) * .70); width: max-content; padding: 0 calc(50vw - clamp(230px, 26vw, 360px) / 2); }
+@media (max-width: 700px) {
+  .gallery-journey[data-enhanced] .wall-track { top: 35%; gap: calc(100vw - 161px); padding-left: calc(50vw - 115px); padding-right: calc(50vw - 115px); }
+  .artwork { --art-width: 230px; }
+  .artwork-image { max-height: 37svh; }
+  .artwork-mat { padding: 16px; }
+  .artwork figcaption { margin-top: 16px; }
+  .artwork h2 { font-size: 15px; }
+  .gallery-controls { padding: 16px 6vw 20px; flex-wrap: wrap; gap: 4px 16px; }
+  .walk-hint { font-size: 11px; }
+  .walk-line, .hint-secondary, .collection-note { display: none; }
+  .artwork-navigation { gap: 7px; }
+  .artwork-navigation button { padding: 10px 5px; }
+}
+@media (max-height: 600px) and (min-width: 701px) {
+  .gallery-journey[data-enhanced] .wall-track { top: 24%; }
+  .artwork-image { max-height: 38svh; }
+  .artwork-mat { padding: 12px; }
+  .artwork figcaption { margin-top: 12px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .gallery-site *, .gallery-site *::before, .gallery-site *::after { scroll-behavior: auto !important; transition: none !important; }
+  .artwork-navigation button { color: var(--ink); }
+}
+
+
+/* A single architectural surface: no frame has its own scroll transform. */
+.gallery-scene { position: relative; }
+.gallery-journey[data-enhanced] .gallery-scene { position: absolute; top: 0; left: 0; height: 100%; will-change: transform; }
+.gallery-shared-wall::before { content: ""; position: absolute; inset: 0; background-color: #e9e5dc; background-image: url("/materials/plaster.svg"), linear-gradient(180deg, #efede6 0%, #eae6dd 56%, #e1dcd1 100%); background-size: 768px 768px, 100% 100%; }
+.gallery-shared-wall .wall-light { display: block; inset: 0; z-index: 0; background-image: radial-gradient(ellipse at 12% 4%, #fffdf2a3 0%, #fffdf23d 28%, #fffdf200 67%), radial-gradient(ellipse at 68% 12%, #fffef575 0%, #fffef51a 34%, #fffef500 73%), radial-gradient(ellipse at 42% 95%, #d7dfe51c 0%, #d7dfe500 65%); background-size: 100% 100%; background-repeat: no-repeat; }
+.gallery-shared-wall .wall-light::after { content: ""; position: absolute; inset: 0; background: radial-gradient(ellipse at 28% 28%, #fffdf21c 0%, #fffdf200 72%); }
+.gallery-journey[data-enhanced] .wall-track { top: 25%; }
+.gallery-journey[data-enhanced] .artwork { isolation: isolate; }
+.gallery-journey[data-enhanced] .artwork-image { height: 42svh; max-height: none; }
+.gallery-journey[data-enhanced] .artwork-mat { padding: clamp(15px, 1.7vw, 24px); }
+.artwork figcaption { background: #efebe1; padding: 10px 12px; width: fit-content; min-width: 180px; box-shadow: 0 1px 2px #37332b16; }
+@media (max-width: 700px) {
+  .gallery-journey[data-enhanced] .wall-track { top: 34%; }
+  .gallery-journey[data-enhanced] .artwork-image { height: 34svh; }
+  .gallery-journey[data-enhanced] .artwork-mat { padding: 16px; }
+}
+@media (max-height: 600px) and (min-width: 701px) {
+  .gallery-journey[data-enhanced] .artwork-image { height: 34svh; }
+}
+
+
+/* Gallery identity and discreet controls. */
+.skip-link { position: fixed; top: -100px; left: 20px; z-index: 100; background: white; padding: 12px; }
+.skip-link:focus { top: 12px; }
+.gallery-header { position: relative; top: -2px; z-index: 5; display: flex; align-items: baseline; justify-content: space-between; gap: 24px; padding: env(safe-area-inset-top, 0px) max(8px, env(safe-area-inset-right)) 8px max(8px, env(safe-area-inset-left)); }
+.wordmark { display: inline-flex; align-items: baseline; gap: .2em; font-family: Arial, Helvetica, sans-serif; font-weight: 400; font-size: clamp(22px, 2.4vw, 34px); line-height: 1; white-space: nowrap; letter-spacing: -1.2px; }
+.wordmark .font-gujarati { font-size: 1.1em; line-height: 1; letter-spacing: -.03em; }
+.brand-period { color: #9a563a; }
+.gallery-about { font-family: Arial, Helvetica, sans-serif; font-weight: 400; font-size: 16px; line-height: 1; position: relative; margin-right: clamp(16px, 9vw, 144px); }
+.eyebrow { text-transform: uppercase; font-size: 11px; letter-spacing: .2em; color: #747965; }
+@media (max-width: 700px) {
+  .gallery-header { gap: 12px; }
+  .gallery-about { font-size: 14px; }
+}
+
+/* A fine bevel at the print edge suggests a recessed mount without covering the art. */
+.artwork-image { box-shadow: -1px -1px 0 #51453438, 1px 1px 0 1px #fffdf5b3; }
+
+.origin-page { position: relative; min-height: 100svh; }
+.origin-wall { position: absolute; inset: 0; pointer-events: none; }
+.origin-story { position: relative; max-width: 610px; margin: 0 auto; padding: clamp(70px, 14vh, 160px) 28px 80px; }
+.origin-story h1 { margin-bottom: clamp(20px, 3.5vh, 36px); font-size: 14px; font-weight: 400; --paint: #70675c; color: var(--paint); }
+.origin-story .origin-lead + p { margin-top: clamp(24px, 4vh, 44px); }
+.origin-story p { margin-top: 24px; font-size: 18px; line-height: 1.85; --paint: #5b534a; color: var(--paint); }
+.origin-story .origin-lead { margin-top: 0; font-size: clamp(32px, 5vw, 54px); line-height: 1.14; letter-spacing: -.045em; text-wrap: balance; --paint: #48423b; color: var(--paint); }
+.origin-signature { display: block; margin-top: 44px; font-size: 14px; --paint: #70675c; color: var(--paint); }
+@media (max-width: 700px) { .origin-page .gallery-about { margin-right: 0; white-space: nowrap; } .origin-story p { font-size: 16px; } }
+
+.gallery-route-curtain { position: fixed; inset: 0; z-index: 100; opacity: 0; pointer-events: none; background: transparent; contain: strict; will-change: transform; }
+
+/* Rasterize a viewport-sized surface, rather than the entire long artwork wall. */
+.route-motion { will-change: transform; }
+.gallery-route-motion { position: absolute; inset: 0; contain: paint; }
+.origin-page { overflow-x: clip; }
+
+/* Both routes share one stationary wall; only their foregrounds travel. */
+.gallery-shared-wall.origin-wall { position: fixed; inset: 0; z-index: 0; }
+.gallery-pages { position: relative; z-index: 1; }
+html[data-gallery-route-pending] .gallery-pages main .route-motion { visibility: hidden; }
+
+/* Matte pigment: a stronger version of the plaster grain, confined to the lettering. */
+@supports (background-clip: text) or (-webkit-background-clip: text) {
+  .origin-story :is(h1, p, .origin-signature),
+  .series-room-text h2 a {
+    background-color: var(--paint);
+    background-image: url("/materials/paint-grain.svg");
+    background-size: 768px 768px;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+@media (forced-colors: active) {
+  .origin-story :is(h1, p, .origin-signature),
+  .series-room-text h2 a {
+    background: none;
+    color: CanvasText;
+  }
+}
+
+/* A stacked pair and a separate Origin link, as in the reference. */
+.gallery-header-nav { display: flex; align-items: center; justify-content: space-between; width: 22%; margin-right: 14%; padding-top: 10px; align-self: flex-start; font: 400 16px/1.3 Arial, Helvetica, sans-serif; color: #5b534a; }
+.gallery-nav-pair { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.gallery-header-nav :is(a, button) { background: none; border: 0; padding: 0; font: inherit; color: inherit; text-decoration: none; opacity: 1; }
+.gallery-header-nav a:hover { color: #9a563a; }
+@media (max-width: 700px) {
+  .gallery-header-nav { width: 36%; min-width: 96px; margin-right: 3%; padding-top: 8px; font-size: 14px; }
+  .gallery-nav-pair { gap: 8px; }
+}
+
+.series-page { min-height: 100svh; overflow-x: clip; }
+.series-collection { max-width: 1200px; margin: 0 auto; padding: clamp(60px, 10vh, 120px) 28px 80px; }
+.series-collection h1 { font-size: 14px; font-weight: 400; color: #70675c; margin-bottom: 50px; }
+
+/* Hall signage stays at the viewport edges while the artwork wall travels. */
+.gallery-hall-label, .gallery-entrance { position: absolute; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 5; font: 400 14px/1.4 Arial, Helvetica, sans-serif; color: #70675c; }
+.gallery-hall-label { left: max(8px, env(safe-area-inset-left)); }
+.gallery-hall-label h1 { font: inherit; }
+.gallery-entrance { right: max(14px, env(safe-area-inset-right)); border: 0; background: none; padding: 6px 0; cursor: pointer; }
+.gallery-entrance:hover { color: #9a563a; }
+.gallery-entrance[hidden] { display: none; }
+.gallery-hall-label { padding: 6px 0; }
+
+/* Series index: one representative work and a quiet label per collection. */
+.series-group-link { display: block; width: min(100%, 360px); color: #5b534a; }
+.series-cover { width: 100%; height: 42svh; object-fit: contain; object-position: left bottom; }
+.series-group-link figcaption { margin-top: 20px; }
+.series-group-link h2 { font: 400 16px/1.5 Arial, Helvetica, sans-serif; }
+.series-group-link p { margin-top: 4px; font-size: 12px; color: #70675c; }
+.series-group-link:hover h2, .series-back:hover { color: #9a563a; }
+.series-back { display: inline-block; font-size: 14px; color: #70675c; margin-bottom: 32px; }
+.series-collection .series-group-title { margin-bottom: 16px; }
+.series-introduction { max-width: 520px; color: #5b534a; font-size: 16px; line-height: 1.8; margin-bottom: 60px; }
+
+.gallery-hall-label { max-width: calc(100% - 160px); }
+.gallery-hall-label a:hover { color: #9a563a; }
+
+/* Every room has horizontal travel; the document itself never scrolls vertically. */
+html, body { height: 100%; overflow: hidden; }
+.gallery-journey { position: relative; height: 100svh; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; overscroll-behavior-x: contain; }
+.gallery-scroll-extent { position: absolute; left: 0; top: 0; height: 1px; pointer-events: none; }
+.gallery-journey .gallery-room, .gallery-journey[data-enhanced] .gallery-room { position: sticky; left: 0; top: 0; width: 100vw; height: 100svh; overflow: hidden; }
+.gallery-subpage { height: 100svh; min-height: 0; overflow: hidden; display: flex; flex-direction: column; }
+.gallery-subpage > .gallery-header { flex: 0 0 auto; }
+.horizontal-room { flex: 1 1 auto; min-height: 0; width: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; }
+.series-collection { width: max-content; min-width: 100%; max-width: none; height: 100%; padding: clamp(24px, 6vh, 70px) clamp(28px, 8vw, 140px) 28px; }
+.series-cover { height: 44svh; }
+.series-collection:has(.series-intro) { display: flex; align-items: flex-start; gap: clamp(60px, 10vw, 160px); }
+.series-intro { flex: 0 0 clamp(240px, 28vw, 400px); display: flex; flex-direction: column; align-items: flex-start; }
+.series-intro .series-back { margin-bottom: 32px; }
+.series-intro .series-group-title { margin-bottom: 16px; }
+.series-intro .series-introduction { margin: 0; max-width: 100%; }
+.origin-story { height: 100%; width: min(610px, 100vw); max-width: none; margin: 0 auto; padding-top: clamp(24px, 10vh, 100px); padding-bottom: 24px; column-width: 554px; column-gap: 80px; column-fill: auto; }
+@media (max-height: 600px) { .series-collection { padding-top: 16px; } .series-collection h1 { margin-bottom: 20px; } .series-introduction { font-size: 14px; line-height: 1.6; } .series-intro .series-back { margin-bottom: 16px; } }
+
+/* Series is a succession of spacious rooms, with a glimpse of the next wall. */
+.series-collection.series-exhibition { position: relative; padding: 0; }
+.series-exhibition-track { display: flex; height: 100%; }
+.series-room { flex: 0 0 94vw; width: 94vw; height: 100%; display: grid; grid-template-columns: minmax(0, 320px) minmax(0, clamp(320px, 42vw, 640px)); gap: clamp(40px, 8vw, 144px); align-items: center; justify-content: center; padding: 60px 8vw 48px; }
+.series-room:last-child { flex-basis: 100vw; width: 100vw; }
+.series-room-text { color: #5b534a; }
+.series-room-text p { margin-top: 22px; font-size: 16px; line-height: 1.8; }
+.series-room-count { display: block; margin-top: 24px; font-size: 12px; color: #70675c; }
+.series-room-text a:hover { color: #9a563a; }
+.series-room-cover {
+  display: block;
+  justify-self: center;
+  min-width: 0;
+  --cover-height: 44svh;
+  --cover-mat: clamp(16px, 2.2vw, 30px);
+  width: min(100%, calc(var(--cover-height) * var(--art-ratio) + 2 * var(--cover-mat) + 14px));
+}
+.series-room-cover .artwork[data-art-ratio] {
+  --frame-max-width: 100%;
+  --frame-image-height: var(--cover-height);
+  --frame-mat: var(--cover-mat);
+}
+/* Use precisely the same type treatment for Origin and the gallery return link. */
+.gallery-subpage .gallery-about { font: 400 16px/1.3 Arial, Helvetica, sans-serif; letter-spacing: normal; }
+@media (max-width: 700px) {
+  .gallery-subpage .gallery-about { font-size: 14px; }
+  .series-room { grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr); gap: 22px; padding: 64px 24px 28px; }
+  .series-room-text p { font-size: 14px; line-height: 1.6; margin-top: 16px; }
+  .series-room-cover { --cover-height: 32svh; --cover-mat: 12px; }
+}
+@media (max-height: 500px) {
+  .series-room { padding-top: 44px; padding-bottom: 16px; }
+  .series-room-text p { margin-top: 12px; font-size: 14px; line-height: 1.5; }
+  .series-room-count { margin-top: 12px; }
+}
+
+.series-room-text h2 {
+  --paint: #48423b;
+  color: var(--paint);
+  font-size: clamp(28px, 4.45vw, 58px);
+  line-height: 1.06;
+  letter-spacing: -.045em;
+  text-wrap: balance;
+}
+.series-room-text p {
+  max-width: 28ch;
+  line-height: 1.55;
+}
+@media (max-width: 700px) {
+  .series-room-text h2 { font-size: clamp(21px, 6.6vw, 34px); }
+}
+
+/* Small matte museum boards, held just proud of the plaster wall. */
+.artwork figcaption.artwork-wall-label {
+  display: block; position: relative; width: min(100%, 236px); min-width: 0;
+  padding: 19px 22px 18px; border-radius: 0;
+  background-color: #e9e1d3;
+  background-image: url("/materials/plaster.svg"), linear-gradient(135deg, #efe8dd, #e6ddce);
+  background-size: 768px 768px, 100% 100%;
+  border: 1px solid #62534416;
+  box-shadow: inset 0 1px 0 #f4ecdfb3, 1px 2px 0 #74665540, 2px 5px 6px -2px #40372c30, 4px 10px 16px -8px #40372c26;
+  color: #48433a;
+}
+.artwork-wall-label h2 { font: 600 14px/1.4 Arial, Helvetica, sans-serif; letter-spacing: -.01em; }
+.artwork figcaption.artwork-wall-label p { font-family: Arial, Helvetica, sans-serif; letter-spacing: 0; }
+.artwork-wall-label .label-category { margin-top: 3px; font-size: 12px; line-height: 1.45; color: #575249; font-style: italic; }
+.artwork-wall-label .label-collection { margin-top: 15px; font-size: 10px; line-height: 1.4; color: #736c60; }
+@media (max-width: 700px), (max-height: 600px) {
+  .artwork figcaption.artwork-wall-label { padding: 12px 16px; width: min(100%, 210px); }
+  .artwork-wall-label h2 { font-size: 13px; }
+  .artwork-wall-label .label-category { font-size: 11px; }
+  .artwork-wall-label .label-collection { margin-top: 10px; }
+}
+
+/* Label placement is assigned per artwork, so it remains stable across visits. */
+.artwork[data-label-side] { --label-width: clamp(128px, calc(var(--art-width) * .47), 170px); --label-gap: clamp(14px, 1.4vw, 22px); }
+.artwork[data-label-side] figcaption.artwork-wall-label { width: min(100%, var(--label-width)); padding: 9px 11px; }
+.artwork[data-label-side] .artwork-wall-label h2 { font-size: 10.5px; line-height: 1.4; }
+.artwork[data-label-side] figcaption.artwork-wall-label p { font-size: 9px; line-height: 1.5; letter-spacing: 0; }
+.artwork[data-label-side] .label-category { margin-top: 2px; }
+.artwork[data-label-side] .label-details { margin-top: 3px; color: #736c60; }
+.artwork[data-label-side] .label-description { margin-top: 8px; color: #575249; }
+.artwork[data-label-side] .label-collection { margin-top: 9px; }
+.artwork-wall-label a, .artwork-wall-label a:hover, .artwork-wall-label a:active, .artwork-wall-label a:visited { color: inherit; text-decoration: none; transition: none; animation: none; }
+.artwork[data-label-side="right"] figcaption.artwork-wall-label { position: absolute; left: calc(100% + var(--label-gap)); bottom: 0; width: var(--label-width); margin: 0; }
+.artwork[data-label-side="left"] figcaption.artwork-wall-label { position: absolute; right: calc(100% + var(--label-gap)); bottom: 0; width: var(--label-width); margin: 0; }
+@media (max-width: 700px) {
+  .artwork[data-label-side] { --label-width: 114px; --label-gap: 12px; }
+  .artwork[data-label-side] figcaption.artwork-wall-label { padding: 8px 9px; }
+  .artwork[data-label-side] .artwork-wall-label h2 { font-size: 10px; }
+  .artwork[data-label-side] figcaption.artwork-wall-label p { font-size: 8.5px; }
+}
+
+.artwork[data-label-side="bottom-right"] figcaption.artwork-wall-label { margin-left: auto; }
+.artwork-wall-label a { cursor: pointer; }
+
+/* Frame and mount follow the source image's proportions, without letterboxing. */
+figure.artwork[data-art-ratio] {
+  --frame-image-height: 42svh;
+  --frame-mat: clamp(16px, 2.2vw, 30px);
+  --frame-max-width: clamp(230px, 26vw, 360px);
+  --art-width: min(var(--frame-max-width), calc(var(--frame-image-height) * var(--art-ratio) + var(--frame-mat) * 2 + 14px));
+  width: var(--art-width); flex-basis: var(--art-width);
+}
+.artwork[data-art-ratio] .artwork-image { width: 100%; height: auto; max-height: none; }
+.artwork[data-art-ratio] .artwork-mat { padding: var(--frame-mat); }
+.gallery-journey[data-enhanced] .artwork[data-art-ratio] { --frame-mat: clamp(15px, 1.7vw, 24px); }
+@media (max-width: 700px) {
+  figure.artwork[data-art-ratio] { --frame-image-height: 34svh; --frame-max-width: 230px; --frame-mat: 16px; }
+  .gallery-journey[data-enhanced] .artwork[data-art-ratio] { --frame-mat: 16px; }
+}
+@media (max-height: 600px) and (min-width: 701px) {
+  .gallery-journey[data-enhanced] .artwork[data-art-ratio] { --frame-image-height: 34svh; }
+}
+
+/* Printed pigment and distinct type groups on the physical label board. */
+.artwork-wall-label > * { mix-blend-mode: multiply; text-shadow: none; }
+.artwork[data-label-side] .label-category { font-style: italic; font-weight: 400; color: #554d42; }
+.artwork[data-label-side] .label-description { font-style: normal; color: #554d42; }
+.artwork[data-label-side] .label-collection { color: #675e50; }
+/* The hall is seen from a distance: small plaques, with genuine text retained. */
+.gallery-journey .artwork[data-label-side] { --label-width: clamp(82px, calc(var(--art-width) * .32), 110px); }
+.gallery-journey .artwork[data-label-side] figcaption.artwork-wall-label {
+  padding: 7px 8px;
+  box-shadow: inset 0 1px 0 #f4ecdf80, 1px 1px 0 #74665530, 1px 3px 5px -1px #40372c26;
+}
+.gallery-journey .artwork[data-label-side] .artwork-wall-label h2 { font-size: 7.5px; line-height: 1.35; font-weight: 600; }
+.gallery-journey .artwork[data-label-side] figcaption.artwork-wall-label p { font-size: 6.25px; line-height: 1.5; }
+.gallery-journey .artwork[data-label-side] .label-category { margin-top: 3px; }
+.gallery-journey .artwork[data-label-side] .label-description { margin-top: 7px; }
+.gallery-journey .artwork[data-label-side] .label-collection { margin-top: 8px; font-size: 5.75px; }
+/* Each work has its own stretch of wall and a reading-size label. */
+.series-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: clamp(490px, 72vw, 1080px);
+  gap: clamp(36px, 7vw, 100px);
+}
+.series-grid .artwork[data-art-ratio] {
+  --frame-image-height: 53svh;
+  --frame-max-width: min(47vw, 660px);
+  --label-width: clamp(180px, 19vw, 230px);
+  display: grid;
+  width: 100%;
+  align-self: center;
+  align-items: end;
+  justify-content: center;
+  gap: clamp(18px, 2.4vw, 34px);
+  grid-template-columns: minmax(0, max(var(--art-width), var(--label-width)));
+}
+.series-grid .artwork-frame { width: var(--art-width); justify-self: center; }
+.series-grid .artwork[data-label-side] figcaption.artwork-wall-label {
+  position: static;
+  width: min(100%, var(--label-width));
+  margin: 0;
+  padding: 14px 16px;
+}
+.series-grid .artwork[data-label-side="bottom-right"] figcaption.artwork-wall-label { justify-self: end; }
+.series-grid .artwork[data-label-side] .artwork-wall-label h2 { font-size: 16px; line-height: 1.3; }
+.series-grid .artwork[data-label-side] figcaption.artwork-wall-label p { font-size: 13px; line-height: 1.45; }
+.series-grid .artwork[data-label-side] .label-description { margin-top: 9px; }
+.series-grid .artwork[data-label-side] .label-collection { margin-top: 10px; font-size: 11px; }
+
+@media (min-width: 701px) {
+  .series-grid .artwork[data-label-side="right"] { grid-template-columns: minmax(0, var(--art-width)) minmax(0, var(--label-width)); }
+  .series-grid .artwork[data-label-side="left"] { grid-template-columns: minmax(0, var(--label-width)) minmax(0, var(--art-width)); }
+  .series-grid .artwork[data-label-side="left"] .artwork-frame { grid-area: 1 / 2; }
+  .series-grid .artwork[data-label-side="left"] figcaption.artwork-wall-label { grid-area: 1 / 1; }
+}
+@media (max-height: 640px) {
+  .series-grid .artwork[data-art-ratio] { --frame-image-height: 38svh; }
+}
+@media (max-width: 700px) {
+  .gallery-journey .artwork[data-label-side] { --label-width: 82px; }
+  .series-intro { flex-basis: min(68vw, 320px); }
+  .series-collection:has(.series-intro) { gap: 36px; }
+  .series-grid { grid-auto-columns: 82vw; gap: 28px; }
+  .series-grid .artwork[data-art-ratio] {
+    --frame-image-height: 38svh;
+    --frame-max-width: 78vw;
+    --label-width: min(76vw, 244px);
+    gap: 12px;
+  }
+  .series-grid .artwork[data-label-side] figcaption.artwork-wall-label { justify-self: center; padding: 10px 12px; }
+  .series-grid .artwork[data-label-side] .artwork-wall-label h2 { font-size: 15px; }
+  .series-grid .artwork[data-label-side] figcaption.artwork-wall-label p { font-size: 12px; }
+}
+@media (max-width: 700px) and (max-height: 480px) {
+  .series-grid .artwork[data-art-ratio] { --frame-image-height: 25svh; --frame-mat: 10px; gap: 8px; }
+}
+
+/* The title and index stay in place while the covers travel sideways. */
+.series-directory-anchor {
+  position: relative;
+  flex: 0 0 0;
+  z-index: 4;
+}
+.series-directory {
+  position: absolute;
+  top: 28px;
+  left: 8vw;
+}
+.series-directory h1 {
+  color: #70675c;
+  font-size: 14px;
+  font-weight: 400;
+  margin-bottom: 6px;
+}
+.series-index {
+  position: relative;
+  color: #5b534a;
+  font: 400 14px/1.4 Arial, Helvetica, sans-serif;
+}
+.series-index summary {
+  cursor: pointer;
+  list-style: none;
+}
+.series-index summary::-webkit-details-marker { display: none; }
+.series-index-list {
+  position: absolute;
+  top: calc(100% + 6px);
+  left: 0;
+  min-width: 146px;
+  padding: 8px 12px;
+  background: #f5f1e8;
+  box-shadow: 0 2px 8px #40372c1a;
+}
+.series-index-list a {
+  display: block;
+  padding: 5px 0 5px 12px;
+  position: relative;
+}
+.series-index-list a[aria-current="location"]::before {
+  content: "";
+  position: absolute;
+  top: 50%;
+  left: 0;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  background: var(--olive);
+  transform: translateY(-50%);
+}
+.series-index :is(summary, a):hover { color: #9a563a; }
+@media (max-width: 700px) {
+  .series-page:has(.series-directory) .gallery-about { margin-right: 0; }
+  .series-directory { top: 20px; left: 24px; }
+}
+@media (max-height: 500px) {
+  .series-directory { top: 12px; }
+}
+
+/* Dim the same plaster surface across the viewport as the visitor enters Inquire. */
+.gallery-shared-wall::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background-color: #111310;
+  background-image: var(--inquire-plaster, none),
+                    radial-gradient(ellipse at 27% 25%, #2e2c25 0%, #1c1d18 48%, #101210 85%);
+  background-size: 768px 768px, 100% 100%;
+  transition: opacity 720ms ease-in-out;
+}
+body:has(.inquire-page) .gallery-shared-wall::after {
+  --inquire-plaster: url("/materials/inquire-plaster.png");
+}
+body:has(.gallery-pages > .inquire-page) .gallery-shared-wall::after { opacity: 1; }
+.inquire-page { --ink: #d5cec0; --olive: #b0ab91; }
+.inquire-page .brand-period { color: #ad775d; }
+@media (prefers-reduced-motion: reduce) {
+  .gallery-shared-wall::after { transition: none; }
+}
+@media (forced-colors: active) {
+  .gallery-shared-wall::after { display: none; }
+  .inquire-page { --ink: CanvasText; --olive: Highlight; }
+}
+
+/* Projected lettering on the dark plaster wall. */
+.inquire-room {
+  width: 100%;
+  height: 100%;
+  padding: clamp(4px, 1.4vh, 20px) clamp(4px, 1.7vw, 30px) clamp(4px, 2.3vh, 30px);
+}
+.inquire-wall {
+  position: relative;
+  width: 100%;
+  height: 100%;
+}
+.inquire-projector {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
+  mask-image: url("/materials/inquire-plaster-mask.png");
+  mask-mode: alpha;
+  mask-position: var(--projection-plaster-position, 0 0);
+  mask-size: 768px 768px;
+}
+.inquire-inscription {
+  position: absolute;
+  inset: 50% 11% auto 58%;
+  transform: translateY(-50%);
+  color: #fff8e9ec;
   font-family: Arial, Helvetica, sans-serif;
+  overflow-wrap: anywhere;
+  pointer-events: auto;
+}
+.inquire-projected-copy {
+  text-shadow: 0 0 1.5px #fff9e9b0, 0 0 5px #fff0ce68, 0 0 9px #fff0ce31;
+}
+/* The glyph-shaped spill is screened through the same plaster mask as the letters. */
+.inquire-projected-copy > :is(h1, p),
+.inquire-contact a {
+  filter: blur(var(--projected-edge, .32px))
+          drop-shadow(0 0 var(--projection-spill-radius, 4px) var(--projection-spill-color, #f3d6a94f));
+}
+.inquire-inscription h1 {
+  font-size: clamp(32px, min(5vw, 11vh), 78px);
+  font-weight: 400;
+  letter-spacing: -.045em;
+  line-height: 1;
+}
+.inquire-inscription h1,
+.inquire-artist,
+.inquire-contact a {
+  --projected-edge: .54px;
+  --projection-spill-radius: 6px;
+  --projection-spill-color: #f3d6a96b;
+}
+.inquire-invitation {
+  margin-top: clamp(8px, 2vh, 22px);
+  font-size: clamp(14px, min(1.85vw, 4.4vh), 28px);
+  line-height: 1.37;
+}
+.inquire-artist {
+  margin-top: clamp(10px, 3.1vh, 30px);
+  font-size: clamp(13px, min(1.38vw, 3.5vh), 22px);
+  line-height: 1.25;
+}
+.inquire-contact {
+  display: grid;
+  justify-items: start;
+  gap: 6px;
+  margin-top: 8px;
+  font: normal clamp(12px, 1.15vw, 17px)/1.35 Arial, Helvetica, sans-serif;
+}
+.inquire-contact a {
+  max-width: 100%;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  .inquire-projector,
+  .inquire-projected-copy { opacity: 0; }
+  .inquire-projector:focus-within,
+  .inquire-projector:focus-within .inquire-projected-copy { opacity: 1 !important; }
+}
+@media (max-width: 650px) {
+  .inquire-inscription { inset: 55% 9% auto 53%; }
+  .inquire-page .gallery-about { margin-right: 0; white-space: nowrap; }
+}
+@media (max-width: 360px) {
+  .inquire-contact { margin-inline-end: -24px; }
+}
+@media (forced-colors: active) {
+  .inquire-projector { mix-blend-mode: normal; mask-image: none; }
+  .inquire-inscription { color: CanvasText; }
+  .inquire-projected-copy { text-shadow: none; }
+  .inquire-projected-copy > :is(h1, p),
+  .inquire-contact a { filter: none; }
 }

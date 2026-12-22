@@ -1,101 +1,169 @@
+"use client";
+
+import type { CSSProperties } from "react";
+
+import { ArtworkLabel } from "./components/artwork-label";
+import { useEffect, useRef, useState } from "react";
+import { animate } from "animejs";
+import { GalleryLink } from "./components/gallery-transitions";
+import { readGalleryPosition, rememberGalleryPosition } from "@/lib/gallery-position";
 import Image from "next/image";
 
-export default function Home() {
-  return (
-    <div className="grid grid-rows-[20px_1fr_20px] items-center justify-items-center min-h-screen p-8 pb-20 gap-16 sm:p-20 font-[family-name:var(--font-geist-sans)]">
-      <main className="flex flex-col gap-8 row-start-2 items-center sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={180}
-          height={38}
-          priority
-        />
-        <ol className="list-inside list-decimal text-sm text-center sm:text-left font-[family-name:var(--font-geist-mono)]">
-          <li className="mb-2">
-            Get started by editing{" "}
-            <code className="bg-black/[.05] dark:bg-white/[.06] px-1 py-0.5 rounded font-semibold">
-              app/page.tsx
-            </code>
-            .
-          </li>
-          <li>Save and see your changes instantly.</li>
-        </ol>
+import { featuredArtworks as artworks } from "@/lib/artworks";
 
-        <div className="flex gap-4 items-center flex-col sm:flex-row">
-          <a
-            className="rounded-full border border-solid border-transparent transition-colors flex items-center justify-center bg-foreground text-background gap-2 hover:bg-[#383838] dark:hover:bg-[#ccc] text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={20}
-              height={20}
-            />
-            Deploy now
-          </a>
-          <a
-            className="rounded-full border border-solid border-black/[.08] dark:border-white/[.145] transition-colors flex items-center justify-center hover:bg-[#f2f2f2] dark:hover:bg-[#1a1a1a] hover:border-transparent text-sm sm:text-base h-10 sm:h-12 px-4 sm:px-5 sm:min-w-44"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Read our docs
-          </a>
+export default function Page() {
+  const journeyRef = useRef<HTMLElement>(null);
+  const sceneRef = useRef<HTMLDivElement>(null);
+  const extentRef = useRef<HTMLDivElement>(null);
+  const trackRef = useRef<HTMLDivElement>(null);
+  const positionRef = useRef<number | null>(null);
+  const [pastFirstArtwork, setPastFirstArtwork] = useState(false);
+  const pastFirstRef = useRef(false);
+  const returningToEntranceRef = useRef(false);
+  const goToEntrance = () => {
+    const journey = journeyRef.current;
+    if (!journey) return;
+    returningToEntranceRef.current = true;
+    journey.scrollTo({ left: 0,
+      behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  };
+
+  useEffect(() => {
+    const journey = journeyRef.current;
+    const track = trackRef.current;
+    const scene = sceneRef.current;
+    if (!journey || !track || !scene) return;
+    const preference = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let cleanup = () => {};
+    const savedPosition = readGalleryPosition();
+    let restored = false;
+
+    const setup = () => {
+      cleanup();
+      journey.dataset.enhanced = "true";
+      let firstArtworkEnd = Infinity;
+      let travel = 0;
+      let current = 0;
+      let frame = 0;
+      let lastTime = 0;
+      let restoreFrame = 0;
+      let movement: ReturnType<typeof animate> | undefined;
+      const render = (time: number) => {
+        const target = Math.max(0, Math.min(travel, journey.scrollLeft / 1.25));
+        const delta = lastTime ? Math.min(time - lastTime, 64) : 16;
+        lastTime = time;
+        current = preference.matches ? target : current + (target - current) * (1 - Math.exp(-delta / 100));
+        if (Math.abs(target - current) < 0.1) current = target;
+        if (current === 0 && target === 0) returningToEntranceRef.current = false;
+        const pastFirst = returningToEntranceRef.current || current >= firstArtworkEnd;
+        if (pastFirstRef.current !== pastFirst) {
+          pastFirstRef.current = pastFirst;
+          setPastFirstArtwork(pastFirst);
+        }
+        positionRef.current = travel ? current / travel : 0;
+        movement?.seek(travel ? current / travel * 1000 : 0);
+        frame = current !== target ? requestAnimationFrame(render) : 0;
+        if (!frame) lastTime = 0;
+      };
+      const schedule = () => { if (!frame) frame = requestAnimationFrame(render); };
+      const measure = () => {
+        movement?.revert();
+        const figures = track.querySelectorAll<HTMLElement>(".artwork");
+        const firstWidth = figures[0]?.offsetWidth ?? 0;
+        const lastWidth = figures[figures.length - 1]?.offsetWidth ?? 0;
+        track.style.paddingLeft = `${Math.max(0, (window.innerWidth - firstWidth) / 2)}px`;
+        track.style.paddingRight = `${Math.max(0, (window.innerWidth - lastWidth) / 2)}px`;
+        travel = Math.max(0, track.scrollWidth - window.innerWidth);
+        const first = track.querySelector<HTMLElement>(".artwork");
+        firstArtworkEnd = first ? first.offsetLeft + first.offsetWidth : Infinity;
+        if (extentRef.current) extentRef.current.style.width = `${window.innerWidth + travel * 1.25}px`;
+        scene.style.width = `${track.scrollWidth}px`;
+        movement = animate(scene, { x: { from: 0, to: -travel }, duration: 1000, autoplay: false, ease: "linear" });
+        if (savedPosition && !restored) {
+          restored = true;
+          // Wait for Next.js to reveal the route before restoring its scroll extent.
+          restoreFrame = requestAnimationFrame(() => {
+            restoreFrame = requestAnimationFrame(() => {
+              current = savedPosition.progress === null || savedPosition.width === window.innerWidth
+                ? Math.max(0, Math.min(travel, savedPosition.y / 1.25))
+                : savedPosition.progress * travel;
+              journey.scrollTo({ left: current * 1.25, behavior: "instant" });
+              movement?.seek(travel ? current / travel * 1000 : 0);
+              schedule();
+            });
+          });
+          return;
+        }
+        schedule();
+      };
+      // Keep the same eased camera, driven by a real horizontal scroll surface.
+      const onScroll = () => schedule();
+      measure();
+      const resize = () => measure();
+      const wheel = (event: WheelEvent) => {
+        if (event.ctrlKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY)) return;
+        event.preventDefault();
+        journey.scrollLeft += event.deltaY * (event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? journey.clientWidth : 1);
+      };
+      journey.addEventListener("wheel", wheel, { passive: false });
+      journey.addEventListener("scroll", onScroll, { passive: true });
+      window.addEventListener("resize", resize);
+      cleanup = () => {
+        cancelAnimationFrame(frame);
+        cancelAnimationFrame(restoreFrame);
+        journey.removeEventListener("scroll", onScroll);
+        journey.removeEventListener("wheel", wheel);
+        window.removeEventListener("resize", resize);
+        movement?.revert();
+        delete journey.dataset.enhanced;
+        extentRef.current?.style.removeProperty("width");
+        scene.style.removeProperty("width");
+        track.style.removeProperty("padding-left");
+        track.style.removeProperty("padding-right");
+      };
+    };
+    setup();
+    preference.addEventListener("change", setup);
+    return () => { cleanup(); preference.removeEventListener("change", setup); };
+  }, []);
+
+  return (
+    <main className="gallery-site">
+      <a className="skip-link" href="#collection">Skip to artworks</a>
+      <section id="collection" ref={journeyRef} className="gallery-journey" aria-label="Walk through the collection" tabIndex={0}>
+        <div ref={extentRef} className="gallery-scroll-extent" aria-hidden="true" />
+        <div className="gallery-room">
+          <header className="gallery-header">
+            <a href="#collection" onClick={goToEntrance} className="wordmark" aria-label="Kalātmak Mosaic home"><span lang="gu" className="font-gujarati">કલાત્મક</span> <span>Mosaic<span className="brand-period">.</span></span></a>
+
+            <nav className="gallery-header-nav" aria-label="Gallery navigation">
+              <div className="gallery-nav-pair">
+                <GalleryLink href="/series" beforeNavigate={() => rememberGalleryPosition(positionRef.current, journeyRef.current?.scrollLeft ?? 0)}>series</GalleryLink>
+                <GalleryLink href="/inquire" beforeNavigate={() => rememberGalleryPosition(positionRef.current, journeyRef.current?.scrollLeft ?? 0)}>inquire</GalleryLink>
+              </div>
+              <GalleryLink href="/origin" beforeNavigate={() => rememberGalleryPosition(positionRef.current, journeyRef.current?.scrollLeft ?? 0)}>origin</GalleryLink>
+            </nav>
+          </header>
+          <button type="button" className="gallery-entrance" hidden={!pastFirstArtwork} onClick={goToEntrance}>go to entrance</button>
+
+
+          <div className="route-motion gallery-route-motion">
+          <div className="gallery-scene" ref={sceneRef}>
+          <div className="wall-track" ref={trackRef}>
+            {artworks.map((artwork, index) => (
+              <figure key={artwork.src} className={`artwork artwork-${index + 1}`} data-label-side={artwork.labelSide} data-art-ratio={artwork.width / artwork.height} style={{ "--art-ratio": artwork.width / artwork.height } as CSSProperties}>
+                <div className="artwork-frame"><div className="artwork-mat"><Image src={`/artworks/${artwork.src}`} alt={artwork.alt} width={artwork.width} height={artwork.height} sizes="(max-width: 700px) 180px, 26vw" preload={index === 0} className="artwork-image" /></div></div>
+                <ArtworkLabel artwork={artwork} />
+              </figure>
+            ))}
+          </div>
+
+          </div>
+          </div>
+
         </div>
-      </main>
-      <footer className="row-start-3 flex gap-6 flex-wrap items-center justify-center">
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/file.svg"
-            alt="File icon"
-            width={16}
-            height={16}
-          />
-          Learn
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/window.svg"
-            alt="Window icon"
-            width={16}
-            height={16}
-          />
-          Examples
-        </a>
-        <a
-          className="flex items-center gap-2 hover:underline hover:underline-offset-4"
-          href="https://nextjs.org?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          <Image
-            aria-hidden
-            src="/globe.svg"
-            alt="Globe icon"
-            width={16}
-            height={16}
-          />
-          Go to nextjs.org →
-        </a>
-      </footer>
-    </div>
+      </section>
+
+    </main>
   );
 }

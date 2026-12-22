@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="768" height="768" viewBox="0 0 768 768">
+  <filter id="grain" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".48" numOctaves="3" seed="17" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+    <feComponentTransfer>
+      <feFuncR type="linear" slope="1.8" intercept="-.4"/>
+      <feFuncG type="linear" slope="1.8" intercept="-.4"/>
+      <feFuncB type="linear" slope="1.8" intercept="-.4"/>
+    </feComponentTransfer>
+  </filter>
+  <filter id="plaster" x="0" y="0" width="100%" height="100%">
+    <feTurbulence type="fractalNoise" baseFrequency=".014" numOctaves="3" seed="9" stitchTiles="stitch"/>
+    <feColorMatrix type="saturate" values="0"/>
+  </filter>
+  <rect width="768" height="768" filter="url(#plaster)" opacity=".065"/>
+  <rect width="768" height="768" filter="url(#grain)" opacity=".30"/>
+</svg>
