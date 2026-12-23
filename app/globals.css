@@ -564,6 +564,7 @@ body:has(.gallery-pages > .inquire-page) .gallery-shared-wall::after { opacity: 
 
 /* Projected lettering on the dark plaster wall. */
 .inquire-room {
+  position: relative;
   width: 100%;
   height: 100%;
   padding: clamp(4px, 1.4vh, 20px) clamp(4px, 1.7vw, 30px) clamp(4px, 2.3vh, 30px);
@@ -584,6 +585,14 @@ body:has(.gallery-pages > .inquire-page) .gallery-shared-wall::after { opacity: 
   mask-mode: alpha;
   mask-position: var(--projection-plaster-position, 0 0);
   mask-size: 768px 768px;
+}
+.inquire-dust {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  mix-blend-mode: screen;
 }
 .inquire-inscription {
   position: absolute;
@@ -640,7 +649,8 @@ body:has(.gallery-pages > .inquire-page) .gallery-shared-wall::after { opacity: 
 }
 @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
   .inquire-projector,
-  .inquire-projected-copy { opacity: 0; }
+  .inquire-projected-copy,
+  .inquire-dust { opacity: 0; }
   .inquire-projector:focus-within,
   .inquire-projector:focus-within .inquire-projected-copy { opacity: 1 !important; }
 }
@@ -653,6 +663,7 @@ body:has(.gallery-pages > .inquire-page) .gallery-shared-wall::after { opacity: 
 }
 @media (forced-colors: active) {
   .inquire-projector { mix-blend-mode: normal; mask-image: none; }
+  .inquire-dust { display: none; }
   .inquire-inscription { color: CanvasText; }
   .inquire-projected-copy { text-shadow: none; }
   .inquire-projected-copy > :is(h1, p),
