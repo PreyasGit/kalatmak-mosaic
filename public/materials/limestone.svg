@@ -1,9 +1,0 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360">
-  <filter id="stone" x="0" y="0" width="100%" height="100%">
-    <feTurbulence type="fractalNoise" baseFrequency=".045 .25" numOctaves="3" stitchTiles="stitch"/>
-    <feColorMatrix type="saturate" values="0"/>
-  </filter>
-  <rect width="640" height="360" filter="url(#stone)" opacity=".12"/>
-  <path d="M0 180H640M320 0V180M100 180V360" fill="none" stroke="#706959" stroke-opacity=".13" stroke-width="1"/>
-  <path d="M0 181H640M321 0V180M101 180V360" fill="none" stroke="#fffdf3" stroke-opacity=".22" stroke-width="1"/>
-</svg>

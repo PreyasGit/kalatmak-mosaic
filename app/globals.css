@@ -16,55 +16,8 @@
   :root {
     --background: 0 0% 100%;
     --foreground: 240 10% 3.9%;
-    --card: 0 0% 100%;
-    --card-foreground: 240 10% 3.9%;
-    --popover: 0 0% 100%;
-    --popover-foreground: 240 10% 3.9%;
-    --primary: 240 5.9% 10%;
-    --primary-foreground: 0 0% 98%;
-    --secondary: 240 4.8% 95.9%;
-    --secondary-foreground: 240 5.9% 10%;
-    --muted: 240 4.8% 95.9%;
-    --muted-foreground: 240 3.8% 46.1%;
-    --accent: 240 4.8% 95.9%;
-    --accent-foreground: 240 5.9% 10%;
-    --destructive: 0 84.2% 60.2%;
-    --destructive-foreground: 0 0% 98%;
     --border: 240 5.9% 90%;
-    --input: 240 5.9% 90%;
     --ring: 240 10% 3.9%;
-    --chart-1: 12 76% 61%;
-    --chart-2: 173 58% 39%;
-    --chart-3: 197 37% 24%;
-    --chart-4: 43 74% 66%;
-    --chart-5: 27 87% 67%;
-    --radius: 0.5rem;
-  }
-  .dark {
-    --background: 240 10% 3.9%;
-    --foreground: 0 0% 98%;
-    --card: 240 10% 3.9%;
-    --card-foreground: 0 0% 98%;
-    --popover: 240 10% 3.9%;
-    --popover-foreground: 0 0% 98%;
-    --primary: 0 0% 98%;
-    --primary-foreground: 240 5.9% 10%;
-    --secondary: 240 3.7% 15.9%;
-    --secondary-foreground: 0 0% 98%;
-    --muted: 240 3.7% 15.9%;
-    --muted-foreground: 240 5% 64.9%;
-    --accent: 240 3.7% 15.9%;
-    --accent-foreground: 0 0% 98%;
-    --destructive: 0 62.8% 30.6%;
-    --destructive-foreground: 0 0% 98%;
-    --border: 240 3.7% 15.9%;
-    --input: 240 3.7% 15.9%;
-    --ring: 240 4.9% 83.9%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
   }
 }
 
@@ -118,10 +71,8 @@ html { overflow-x: clip; }
 .artwork-3 .artwork-frame { --frame-light: #c5baa7; --frame-mid: #a49682; --frame-dark: #83735d; }
 .artwork-4 .artwork-frame { --frame-light: #d7cbb7; --frame-mid: #b8aa94; --frame-dark: #988773; }
 .artwork figcaption { display: flex; gap: 10px; align-items: flex-start; width: 100%; margin-top: 24px; }
-.caption-mark { height: 26px; width: 2px; background: #838b6f; margin-top: 3px; }
 .artwork h2 { font-family: Georgia, serif; font-size: 17px; letter-spacing: -.02em; }
 .artwork figcaption p { font-size: 11px; color: #878579; margin-top: 5px; letter-spacing: .025em; }
-.artwork-index { margin-left: auto; font-size: 11px; color: #969486; padding-top: 3px; }
 .gallery-journey[data-enhanced] .gallery-room { height: 100svh; position: sticky; top: 0; overflow: hidden; }
 .gallery-journey[data-enhanced] .wall-track { position: absolute; top: 23%; left: 0; flex-direction: row; align-items: flex-start; gap: calc(100vw - clamp(230px, 26vw, 360px) * .70); width: max-content; padding: 0 calc(50vw - clamp(230px, 26vw, 360px) / 2); }
 @media (max-width: 700px) {
@@ -131,11 +82,6 @@ html { overflow-x: clip; }
   .artwork-mat { padding: 16px; }
   .artwork figcaption { margin-top: 16px; }
   .artwork h2 { font-size: 15px; }
-  .gallery-controls { padding: 16px 6vw 20px; flex-wrap: wrap; gap: 4px 16px; }
-  .walk-hint { font-size: 11px; }
-  .walk-line, .hint-secondary, .collection-note { display: none; }
-  .artwork-navigation { gap: 7px; }
-  .artwork-navigation button { padding: 10px 5px; }
 }
 @media (max-height: 600px) and (min-width: 701px) {
   .gallery-journey[data-enhanced] .wall-track { top: 24%; }
@@ -145,7 +91,6 @@ html { overflow-x: clip; }
 }
 @media (prefers-reduced-motion: reduce) {
   .gallery-site *, .gallery-site *::before, .gallery-site *::after { scroll-behavior: auto !important; transition: none !important; }
-  .artwork-navigation button { color: var(--ink); }
 }
 
 
@@ -178,7 +123,6 @@ html { overflow-x: clip; }
 .wordmark .font-gujarati { font-size: 1.1em; line-height: 1; letter-spacing: -.03em; }
 .brand-period { color: #9a563a; }
 .gallery-about { font-family: Arial, Helvetica, sans-serif; font-weight: 400; font-size: 16px; line-height: 1; position: relative; margin-right: clamp(16px, 9vw, 144px); }
-.eyebrow { text-transform: uppercase; font-size: 11px; letter-spacing: .2em; color: #747965; }
 @media (max-width: 700px) {
   .gallery-header { gap: 12px; }
   .gallery-about { font-size: 14px; }
@@ -243,28 +187,15 @@ html[data-gallery-route-pending] .gallery-pages main .route-motion { visibility:
 .series-collection { max-width: 1200px; margin: 0 auto; padding: clamp(60px, 10vh, 120px) 28px 80px; }
 .series-collection h1 { font-size: 14px; font-weight: 400; color: #70675c; margin-bottom: 50px; }
 
-/* Hall signage stays at the viewport edges while the artwork wall travels. */
-.gallery-hall-label, .gallery-entrance { position: absolute; bottom: max(14px, env(safe-area-inset-bottom)); z-index: 5; font: 400 14px/1.4 Arial, Helvetica, sans-serif; color: #70675c; }
-.gallery-hall-label { left: max(8px, env(safe-area-inset-left)); }
-.gallery-hall-label h1 { font: inherit; }
-.gallery-entrance { right: max(14px, env(safe-area-inset-right)); border: 0; background: none; padding: 6px 0; cursor: pointer; }
+/* Return control stays at the viewport edge while the artwork wall travels. */
+.gallery-entrance { position: absolute; bottom: max(14px, env(safe-area-inset-bottom)); right: max(14px, env(safe-area-inset-right)); z-index: 5; border: 0; background: none; padding: 6px 0; cursor: pointer; font: 400 14px/1.4 Arial, Helvetica, sans-serif; color: #70675c; }
 .gallery-entrance:hover { color: #9a563a; }
 .gallery-entrance[hidden] { display: none; }
-.gallery-hall-label { padding: 6px 0; }
 
-/* Series index: one representative work and a quiet label per collection. */
-.series-group-link { display: block; width: min(100%, 360px); color: #5b534a; }
-.series-cover { width: 100%; height: 42svh; object-fit: contain; object-position: left bottom; }
-.series-group-link figcaption { margin-top: 20px; }
-.series-group-link h2 { font: 400 16px/1.5 Arial, Helvetica, sans-serif; }
-.series-group-link p { margin-top: 4px; font-size: 12px; color: #70675c; }
-.series-group-link:hover h2, .series-back:hover { color: #9a563a; }
 .series-back { display: inline-block; font-size: 14px; color: #70675c; margin-bottom: 32px; }
+.series-back:hover { color: #9a563a; }
 .series-collection .series-group-title { margin-bottom: 16px; }
 .series-introduction { max-width: 520px; color: #5b534a; font-size: 16px; line-height: 1.8; margin-bottom: 60px; }
-
-.gallery-hall-label { max-width: calc(100% - 160px); }
-.gallery-hall-label a:hover { color: #9a563a; }
 
 /* Every room has horizontal travel; the document itself never scrolls vertically. */
 html, body { height: 100%; overflow: hidden; }
@@ -275,7 +206,6 @@ html, body { height: 100%; overflow: hidden; }
 .gallery-subpage > .gallery-header { flex: 0 0 auto; }
 .horizontal-room { flex: 1 1 auto; min-height: 0; width: 100%; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; }
 .series-collection { width: max-content; min-width: 100%; max-width: none; height: 100%; padding: clamp(24px, 6vh, 70px) clamp(28px, 8vw, 140px) 28px; }
-.series-cover { height: 44svh; }
 .series-collection:has(.series-intro) { display: flex; align-items: flex-start; gap: clamp(60px, 10vw, 160px); }
 .series-intro { flex: 0 0 clamp(240px, 28vw, 400px); display: flex; flex-direction: column; align-items: flex-start; }
 .series-intro .series-back { margin-bottom: 32px; }
@@ -364,7 +294,6 @@ html, body { height: 100%; overflow: hidden; }
 .artwork[data-label-side] .artwork-wall-label h2 { font-size: 10.5px; line-height: 1.4; }
 .artwork[data-label-side] figcaption.artwork-wall-label p { font-size: 9px; line-height: 1.5; letter-spacing: 0; }
 .artwork[data-label-side] .label-category { margin-top: 2px; }
-.artwork[data-label-side] .label-details { margin-top: 3px; color: #736c60; }
 .artwork[data-label-side] .label-description { margin-top: 8px; color: #575249; }
 .artwork[data-label-side] .label-collection { margin-top: 9px; }
 .artwork-wall-label a, .artwork-wall-label a:hover, .artwork-wall-label a:active, .artwork-wall-label a:visited { color: inherit; text-decoration: none; transition: none; animation: none; }
